@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>فحص SVG العربي</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="checker.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">أداة قبل التسليم</span>
+    <h1>فحص <bdi>SVG</bdi> العربي</h1>
+    <p>اعرف إذا كان في نص ممكن يتبدّل خطّه أو صورة ممكن تختفي لما تبعت الملف لحدا تاني.</p>
+  </header>
+
+  <section class="controls" aria-label="اختيار الملف">
+    <label class="primary" for="file">اختَر ملف <bdi>SVG</bdi></label>
+    <input type="file" id="file" accept=".svg,image/svg+xml" aria-describedby="privacy">
+    <p class="hint" id="privacy">الفحص على جهازك. الملف ما بينرفع وما بتغيّر فيه الأداة إشي.</p>
+    <div class="examples" aria-label="أمثلة جاهزة">
+      <span>جرّب مثال:</span>
+      <button type="button" id="before" aria-pressed="true">قبل الإصلاح</button>
+      <button type="button" id="after" aria-pressed="false">بعد الإصلاح</button>
+    </div>
+  </section>
+
+  <section class="result" aria-labelledby="result-title">
+    <div class="report-head">
+      <div>
+        <h2 id="result-title">نتيجة الفحص</h2>
+        <bdi class="filename" id="name"></bdi>
+      </div>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div id="details">
+      <dl class="counts">
+        <div><dt>نص عربي قابل للتحرير</dt><dd id="arabic"></dd></div>
+        <div><dt>صور مرتبطة</dt><dd id="linked"></dd></div>
+        <div><dt>صور مضمّنة</dt><dd id="embedded"></dd></div>
+      </dl>
+      <ul id="findings" class="findings"></ul>
+      <p class="hint" id="note"></p>
+    </div>
+  </section>
+
+  <footer>هذا فحص مبدئي، مش ضمان إن الملف رح يظهر بنفس الشكل في <bdi>Illustrator</bdi>. احتفظ بالنسخة القابلة للتعديل.</footer>
+</main>
+</body>
+</html>
